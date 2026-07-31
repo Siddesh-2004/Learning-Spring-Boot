@@ -1,7 +1,9 @@
 package com.learn.learningSpringBoot.Service;
 
 import com.learn.learningSpringBoot.Model.Product;
+import com.learn.learningSpringBoot.Repository.ProductRepo;
 import lombok.Getter;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -9,22 +11,17 @@ import java.util.List;
 @Getter
 @Service
 public class ProductService {
-    List<Product> products = List.of(
-            new Product(1, "Product 1", 10.0),
-            new Product(2, "Product 2", 20.0),
-            new Product(3, "Product 3", 30.0)
-    );
+    @Autowired
+    ProductRepo productRepo;
 
-    public Product getProductById(long id){
-        for(Product product:products){
-            if(product.getProdId()==id){
-                return product;
-            }
-        }
-        return null;
+    public List<Product> getProducts(){
+        return productRepo.findAll();
+    }
+    public Product getProductById(int id){
+        return productRepo.findById(id).orElse(null);
     }
 
-    public Product addProduct(Product newProduct){
-        products.add(newProduct);
+    public void  addProduct(Product newProduct){
+        productRepo.save(newProduct);
     }
 }
